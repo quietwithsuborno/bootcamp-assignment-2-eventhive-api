@@ -23,3 +23,14 @@ create table events (
     updated_at timestamptz not null default now(),
     check (available_seats >= 0 and available_seats <= total_seats)
 );
+
+create table bookings(
+    id serial primary key,
+    event_id integer not null references events(id) on delete cascade,
+    attendee_id integer not null references users(id),
+    tickets_booked integer not null check(tickets_booked > 0),
+    total_price numeric(10, 2) not null,
+    status varchar(20) not null default 'confirmed' check (status in ('confirmed', 'cancelled')),
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
