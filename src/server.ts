@@ -1,12 +1,6 @@
-import express from "express";
+import app from "./app";
+import {env} from "./config/env";
 
-const app = express();
-app.use(express.json());
-
-app.get("/", (req, res) => {
-    res.json({success: true, message: "EventHive API is running"});
-});
-
-app.listen(5000, ()=>{
-    console.log("Server is running on port 5000");
+app.listen(env.port, ()=>{
+    console.log(`Server is running on port ${env.port}`);
 });

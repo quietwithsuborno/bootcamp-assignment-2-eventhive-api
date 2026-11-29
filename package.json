@@ -8,9 +8,13 @@
     "build": "tsc",
     "start": "node dist/server.js"
   },
+  "engines": {
+    "node": "24.22.3"
+  },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.3.0"
   },
   "devDependencies": {
