@@ -1,9 +1,8 @@
 import {Router} from "express"
+import {signup} from "./auth.controller"
 
 const router = Router()
 
-router.post("/signup", (req, res) => {
-    res.json({success: true, message: "Signup Route Working", received: req.body});
-});
+router.post("/signup", signup);
 
 export default router

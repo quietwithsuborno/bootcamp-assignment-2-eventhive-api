@@ -7,3 +7,24 @@ Content-Type: application/json
   "password": "securePassword123",
   "role": "organizer"
 }
+
+###
+POST http://localhost:5000/api/v1/auth/signup
+Content-Type: application/json
+
+{
+  "email": "wrong",
+  "password": "123456",
+  "role": "admin"
+}
+
+
+###
+POST http://localhost:5000/api/v1/auth/signup
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@eventhive.com",
+  "password": "johnPassword123"
+}
