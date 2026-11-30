@@ -1,0 +1,9 @@
+POST http://localhost:5000/api/v1/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Sarah Connor",
+  "email": "sarah@eventhive.com",
+  "password": "securePassword123",
+  "role": "organizer"
+}
