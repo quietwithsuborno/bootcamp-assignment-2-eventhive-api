@@ -63,3 +63,64 @@ Content-Type: application/json
 {
   "password": "securePassword123"
 }
+
+
+
+
+###
+# @name sarahLogin
+POST http://localhost:5000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@eventhive.com",
+  "password": "securePassword123"
+}
+
+###
+# @name johnLogin
+POST http://localhost:5000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@eventhive.com",
+  "password": "johnPassword123"
+}
+
+###
+POST http://localhost:5000/api/v1/events
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "title": "TypeScript Advanced Architecture",
+  "description": "Deep dive into enterprise TS patterns and modular design.",
+  "category": "tech",
+  "date": "2026-12-10T10:00:00.000Z",
+  "location": "Dhaka Tech Hub",
+  "total_seats": 50,
+  "price": 1500.00
+}
+
+###
+POST http://localhost:5000/api/v1/events
+Content-Type: application/json
+Authorization: {{johnLogin.response.body.data.token}}
+
+{
+  "title": "Should fail",
+  "description": "Attendee cannot create",
+  "category": "tech",
+  "date": "2026-12-10T10:00:00.000Z",
+  "location": "Dhaka",
+  "total_seats": 10,
+  "price": 0
+}
+
+###
+POST http://localhost:5000/api/v1/events
+Content-Type: application/json
+
+{
+  "title": "No token"
+}
