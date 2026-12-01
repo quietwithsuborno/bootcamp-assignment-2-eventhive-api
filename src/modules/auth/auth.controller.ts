@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { signupUser } from "./auth.service";
-import { validateSignup } from "./auth.validation";
+import { signupUser, loginUser } from "./auth.service";
+import { validateSignup, validateLogin } from "./auth.validation";
 
 export async function signup(req: Request, res: Response) {
     const { name, email, password, role } = validateSignup(req.body);
@@ -12,4 +12,12 @@ export async function signup(req: Request, res: Response) {
         message: "User registered successfully",
         data: user,
     });
+}
+
+export async function login(req:Request, res:Response){
+    const {email, password} = validateLogin(req.body);
+    const data = await loginUser(email, password);
+
+    res.status(200).json({success: true, message: "Login succesful", data});
+
 }
