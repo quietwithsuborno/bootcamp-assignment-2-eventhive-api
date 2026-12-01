@@ -18,6 +18,5 @@ export async function login(req:Request, res:Response){
     const {email, password} = validateLogin(req.body);
     const data = await loginUser(email, password);
 
-    res.status(200).json({success: true, message: "Login succesful", data});
-
+    res.status(200).json({success: true, message: "Login successful", data});
 }
