@@ -124,3 +124,25 @@ Content-Type: application/json
 {
   "title": "No token"
 }
+
+
+
+
+
+###
+GET http://localhost:5000/api/v1/events
+
+###
+GET http://localhost:5000/api/v1/events?search=typescript
+
+###
+GET http://localhost:5000/api/v1/events?search=zzzzz
+
+###
+GET http://localhost:5000/api/v1/events/1
+
+###
+GET http://localhost:5000/api/v1/events/abc
+
+###
+GET http://localhost:5000/api/v1/events/9999
