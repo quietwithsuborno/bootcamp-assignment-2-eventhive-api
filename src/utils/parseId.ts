@@ -1,6 +1,11 @@
 import {AppError} from "./AppError";
 
-export function parseId(value:string):number{
+export function parseId(value:string | string[] | undefined):number{
+
+    if (typeof value !== "string") {
+        throw new AppError(400, "Invalid id");
+    }
+    
     const id = Number(value)
 
     if(!Number.isInteger(id) || id <= 0 || id > 214748347){
