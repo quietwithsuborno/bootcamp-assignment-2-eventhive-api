@@ -1,6 +1,7 @@
 import {Request, Response} from 'express';
-import {createBooking, getMyBookings} from './booking.service';
+import {createBooking, getMyBookings, cancelBooking} from './booking.service';
 import {validateCreateBooking} from './booking.validation';
+import {parseId} from '../../utils/parseId';
 
 
 export async function createBookingHandler(req: Request, res: Response){
@@ -22,5 +23,16 @@ export async function getMyBookingsHandler(req: Request, res: Response){
         success: true,
         message: "Bookings retrieved successfully",
         data: bookings
+    });
+}
+
+export async function cancelBookingHandler(req: Request, res: Response){
+    const id = parseId(req.params.id);
+    const booking = await cancelBooking(id, req.user!.id);
+
+    res.status(200).json({
+        success: true,
+        message: "Booking cancelled successfully",
+        data: booking
     });
 }

@@ -374,3 +374,40 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 ###
 GET http://localhost:5000/api/v1/bookings
+
+
+
+
+
+
+
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/1/cancel
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/1/cancel
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/2/cancel
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/9999/cancel
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/abc/cancel
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/3/cancel
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+### 
+PATCH http://localhost:5000/api/v1/bookings/2/cancel
+
+### 
+GET http://localhost:5000/api/v1/events/1
