@@ -1,0 +1,56 @@
+@baseUrl = https://eventhive-api-hxkq.onrender.com
+
+###
+# @name sarah
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@eventhive.com",
+  "password": "securePassword123"
+}
+
+###
+# @name john
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@eventhive.com",
+  "password": "johnPassword123"
+}
+
+###
+# @name newEvent
+POST {{baseUrl}}/api/v1/events
+Content-Type: application/json
+Authorization: Bearer {{sarah.response.body.data.token}}
+
+{
+  "title": "Live Test Event",
+  "description": "Testing on Render",
+  "category": "tech",
+  "date": "2026-12-25T10:00:00.000Z",
+  "location": "Online",
+  "total_seats": 10,
+  "price": 500
+}
+
+###
+# @name newBooking
+POST {{baseUrl}}/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{john.response.body.data.token}}
+
+{
+  "event_id": {{newEvent.response.body.data.id}},
+  "tickets_booked": 2
+}
+
+###
+GET {{baseUrl}}/api/v1/bookings
+Authorization: Bearer {{john.response.body.data.token}}
+
+### 
+PATCH {{baseUrl}}/api/v1/bookings/{{newBooking.response.body.data.id}}/cancel
+Authorization: Bearer {{john.response.body.data.token}}

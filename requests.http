@@ -1,4 +1,7 @@
-POST http://localhost:5000/api/v1/auth/signup
+@baseUrl = https://eventhive-api-hxkq.onrender.com
+
+###
+POST {{baseUrl}}/api/v1/auth/signup
 Content-Type: application/json
 
 {
@@ -9,7 +12,7 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5000/api/v1/auth/signup
+POST {{baseUrl}}/api/v1/auth/signup
 Content-Type: application/json
 
 {
@@ -20,7 +23,7 @@ Content-Type: application/json
 
 
 ###
-POST http://localhost:5000/api/v1/auth/signup
+POST {{baseUrl}}/api/v1/auth/signup
 Content-Type: application/json
 
 {
@@ -30,7 +33,7 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
@@ -39,7 +42,7 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
@@ -48,7 +51,7 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
@@ -57,7 +60,7 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
@@ -69,7 +72,7 @@ Content-Type: application/json
 
 ###
 # @name sarahLogin
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
@@ -79,7 +82,7 @@ Content-Type: application/json
 
 ###
 # @name johnLogin
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
@@ -88,7 +91,7 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5000/api/v1/events
+POST {{baseUrl}}/api/v1/events
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -103,7 +106,7 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 }
 
 ###
-POST http://localhost:5000/api/v1/events
+POST {{baseUrl}}/api/v1/events
 Content-Type: application/json
 Authorization: {{johnLogin.response.body.data.token}}
 
@@ -118,7 +121,7 @@ Authorization: {{johnLogin.response.body.data.token}}
 }
 
 ###
-POST http://localhost:5000/api/v1/events
+POST {{baseUrl}}/api/v1/events
 Content-Type: application/json
 
 {
@@ -130,22 +133,22 @@ Content-Type: application/json
 
 
 ###
-GET http://localhost:5000/api/v1/events
+GET {{baseUrl}}/api/v1/events
 
 ###
-GET http://localhost:5000/api/v1/events?search=typescript
+GET {{baseUrl}}/api/v1/events?search=typescript
 
 ###
-GET http://localhost:5000/api/v1/events?search=zzzzz
+GET {{baseUrl}}/api/v1/events?search=zzzzz
 
 ###
-GET http://localhost:5000/api/v1/events/1
+GET {{baseUrl}}/api/v1/events/1
 
 ###
-GET http://localhost:5000/api/v1/events/abc
+GET {{baseUrl}}/api/v1/events/abc
 
 ###
-GET http://localhost:5000/api/v1/events/9999
+GET {{baseUrl}}/api/v1/events/9999
 
 
 
@@ -153,7 +156,7 @@ GET http://localhost:5000/api/v1/events/9999
 
 
 ###
-PATCH http://localhost:5000/api/v1/events/1
+PATCH {{baseUrl}}/api/v1/events/1
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -163,14 +166,14 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 }
 
 ###
-PATCH http://localhost:5000/api/v1/events/1
+PATCH {{baseUrl}}/api/v1/events/1
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 {}
 
 ###
-PATCH http://localhost:5000/api/v1/events/1
+PATCH {{baseUrl}}/api/v1/events/1
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -179,7 +182,7 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 }
 
 ###
-PATCH http://localhost:5000/api/v1/events/1
+PATCH {{baseUrl}}/api/v1/events/1
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -188,7 +191,7 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ###
-PATCH http://localhost:5000/api/v1/events/9999
+PATCH {{baseUrl}}/api/v1/events/9999
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -197,7 +200,7 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ###
-PATCH http://localhost:5000/api/v1/events/1
+PATCH {{baseUrl}}/api/v1/events/1
 Content-Type: application/json
 
 {
@@ -216,7 +219,7 @@ Content-Type: application/json
 
 ###
 # @name tempEvent
-POST http://localhost:5000/api/v1/events
+POST {{baseUrl}}/api/v1/events
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -231,23 +234,23 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 }
 
 ###
-DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+DELETE {{baseUrl}}/api/v1/events/{{tempEvent.response.body.data.id}}
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 
 ###
-DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+DELETE {{baseUrl}}/api/v1/events/{{tempEvent.response.body.data.id}}
 
 
 
 ###
-DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+DELETE {{baseUrl}}/api/v1/events/{{tempEvent.response.body.data.id}}
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 
 
 ###
-DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+DELETE {{baseUrl}}/api/v1/events/{{tempEvent.response.body.data.id}}
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 
@@ -260,7 +263,7 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 
 ###
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -270,7 +273,7 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ###
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -280,7 +283,7 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 }
 
 ###
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -290,7 +293,7 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ### 
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -300,7 +303,7 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ### 
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -310,7 +313,7 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ### 
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 
 {
@@ -320,7 +323,7 @@ Content-Type: application/json
 
 ###
 # @name pastEvent
-POST http://localhost:5000/api/v1/events
+POST {{baseUrl}}/api/v1/events
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -335,7 +338,7 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 }
 
 ### 
-POST http://localhost:5000/api/v1/bookings
+POST {{baseUrl}}/api/v1/bookings
 Content-Type: application/json
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
@@ -345,11 +348,11 @@ Authorization: Bearer {{johnLogin.response.body.data.token}}
 }
 
 ###
-DELETE http://localhost:5000/api/v1/events/1
+DELETE {{baseUrl}}/api/v1/events/1
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 ###
-PATCH http://localhost:5000/api/v1/events/1
+PATCH {{baseUrl}}/api/v1/events/1
 Content-Type: application/json
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
@@ -365,15 +368,15 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 
 ###
-GET http://localhost:5000/api/v1/bookings
+GET {{baseUrl}}/api/v1/bookings
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 ###
-GET http://localhost:5000/api/v1/bookings
+GET {{baseUrl}}/api/v1/bookings
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 ###
-GET http://localhost:5000/api/v1/bookings
+GET {{baseUrl}}/api/v1/bookings
 
 
 
@@ -383,34 +386,34 @@ GET http://localhost:5000/api/v1/bookings
 
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/1/cancel
+PATCH {{baseUrl}}/api/v1/bookings/1/cancel
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/1/cancel
+PATCH {{baseUrl}}/api/v1/bookings/1/cancel
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/2/cancel
+PATCH {{baseUrl}}/api/v1/bookings/2/cancel
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/9999/cancel
+PATCH {{baseUrl}}/api/v1/bookings/9999/cancel
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/abc/cancel
+PATCH {{baseUrl}}/api/v1/bookings/abc/cancel
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/3/cancel
+PATCH {{baseUrl}}/api/v1/bookings/3/cancel
 Authorization: Bearer {{johnLogin.response.body.data.token}}
 
 ### 
-PATCH http://localhost:5000/api/v1/bookings/2/cancel
+PATCH {{baseUrl}}/api/v1/bookings/2/cancel
 
 ### 
-GET http://localhost:5000/api/v1/events/1
+GET {{baseUrl}}/api/v1/events/1
 
 
 
@@ -420,7 +423,7 @@ GET http://localhost:5000/api/v1/events/1
 
 
 ###
-POST http://localhost:5000/api/v1/auth/login
+POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 { "email": }
