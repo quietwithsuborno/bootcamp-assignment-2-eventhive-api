@@ -7,7 +7,7 @@ Built with **Node.js, TypeScript, Express 5 and PostgreSQL** (raw SQL with the n
 | | |
 | :--- | :--- |
 | 🌐 **Live API** | https://eventhive-api-hxkq.onrender.com |
-| 🎥 **Interview Video** | _VIDEO_LINK_HERE_ |
+| 🎥 **Interview Video** | https://drive.google.com/file/d/1NwOp_pcW2_zC8qA1lSg8PpsLUxRS2jBS/view?usp=drive_link |
 | 📦 **Repository** | https://github.com/quietwithsuborno/bootcamp-assignment-2-eventhive-api |
 
 > The live API runs on Render's free plan. If it has been idle, the first request can take 30–50 seconds while the server wakes up.
@@ -72,11 +72,6 @@ eventhive-api/
 ```
 
 Each module follows the layered flow: **route → controller → validation → service → database**.
-
-- **route**: maps a URL and HTTP method to a controller, with middleware (`authenticate`, `authorize`) where needed
-- **controller**: reads the request, calls validation and the service, sends the response
-- **validation**: checks the request body and returns clean, typed data (or a `400` with field errors)
-- **service**: business rules and parameterized SQL queries
 
 ---
 
@@ -178,18 +173,18 @@ All rules are enforced at the database level with `NOT NULL`, `UNIQUE`, `CHECK` 
 
 Base URL: `/api/v1`
 
-| # | Method | Endpoint | Access | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | `POST` | `/auth/signup` | Public | ✅ Done |
-| 2 | `POST` | `/auth/login` | Public | ✅ Done |
-| 3 | `POST` | `/events` | Organizer | ✅ Done |
-| 4 | `GET` | `/events` (optional `?search=`) | Public | ✅ Done |
-| 5 | `GET` | `/events/:id` | Public | ✅ Done |
-| 6 | `PATCH` | `/events/:id` | Event owner (organizer) | ✅ Done |
-| 7 | `DELETE` | `/events/:id` | Event owner (organizer) | ✅ Done |
-| 8 | `POST` | `/bookings` | Attendee or organizer | ✅ Done |
-| 9 | `GET` | `/bookings` | Authenticated user | ✅ Done |
-| 10 | `PATCH` | `/bookings/:id/cancel` | Booking owner | ✅ Done |
+| # | Method | Endpoint | Access |
+| :--- | :--- | :--- | :--- |
+| 1 | `POST` | `/auth/signup` | Public |
+| 2 | `POST` | `/auth/login` | Public |
+| 3 | `POST` | `/events` | Organizer |
+| 4 | `GET` | `/events` (optional `?search=`) | Public |
+| 5 | `GET` | `/events/:id` | Public |
+| 6 | `PATCH` | `/events/:id` | Event owner (organizer) |
+| 7 | `DELETE` | `/events/:id` | Event owner (organizer) |
+| 8 | `POST` | `/bookings` | Attendee or organizer |
+| 9 | `GET` | `/bookings` | Authenticated user |
+| 10 | `PATCH` | `/bookings/:id/cancel` | Booking owner |
 
 ### 1. User Registration
 
@@ -586,79 +581,14 @@ All endpoints were tested with the VS Code **REST Client** extension:
 
 ---
 
-## 🗓️ Development Plan
-
-| Day | Date | Focus | Status |
-| :--- | :--- | :--- | :--- |
-| Day 1 | Nov 29, 2026 | Project setup, environment config, database schema, error handling | ✅ Done |
-| Day 2 | Nov 30 – Dec 01, 2026 | Authentication (signup, login, JWT, auth and role middleware), create and read events | ✅ Done |
-| Day 3 | Dec 02, 2026 | Update and delete events, all booking endpoints (with transactions), deployment, documentation | ✅ Done |
-
----
-
 ## 📝 Development Log
 
-### Day 1: Foundation and Database (Nov 29, 2026)
-
-**What I built**
-
-- Set up a TypeScript project with strict mode, Express 5 and `tsx` for development. Pinned Node.js to `24.x` in `package.json` (`engines`) so the deployment platform uses the same version.
-- Added environment configuration in `config/env.ts`. A small `required()` helper reads each variable from `.env` and stops the server at startup if one is missing. This also gives strict TypeScript a guaranteed `string` instead of `string | undefined`.
-- Split the app into `app.ts` (Express app, middleware, routes) and `server.ts` (starts the server).
-- Created a PostgreSQL database on NeonDB and connected it through a `pg` connection `Pool` in `config/db.ts`. On startup, `server.ts` runs `SELECT NOW()` to confirm the database is reachable before listening for requests.
-- Designed the `users`, `events` and `bookings` tables in `database/schema.sql` with `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `NOT NULL`, `DEFAULT` and `CHECK` constraints. `bookings.event_id` uses `ON DELETE CASCADE` so cancelled bookings are removed together with their event.
-- Built centralized error handling: an `AppError` class that carries an HTTP status code, and a 4-parameter error middleware registered last in `app.ts`. Tested it with temporary routes: an `AppError` returned its own status and message, while an unexpected error returned a generic `500` and the real error appeared only in the server terminal.
-
-**What I learned**
-
-- How a connection pool reuses database connections instead of opening a new one for every request.
-- The difference between a column-level `CHECK` and a table-level `CHECK` (used for `available_seats`, which depends on `total_seats`).
-- Why `price` uses `NUMERIC(10,2)`: it keeps exact decimal values, and the `pg` driver returns it as a string such as `"1500.00"`.
-- Named exports are imported with `{ }`, default exports without them, and import paths should not end in `.ts`.
-- Express 5 forwards errors from `async` route handlers to the error middleware automatically.
-
-### Day 2: Authentication and Reading Events (Nov 30 – Dec 01, 2026)
-
-**What I built**
-
-- Learned the layered module structure and built the auth module step by step: `auth.route.ts` → `auth.controller.ts` → `auth.validation.ts` → `auth.service.ts`, mounted at `/api/v1/auth`.
-- **Signup:** checks for a duplicate email (`409`), hashes the password with bcrypt, inserts the user and returns it with `RETURNING` (listing columns one by one so the password hash is never returned). `role` defaults to `attendee`.
-- **Login:** compares the password with `bcrypt.compare` and signs a JWT with `{ id, role }`. A wrong email and a wrong password return the same `401` message, so the API does not reveal which emails are registered.
-- Added field-level validation errors: `AppError` now carries an optional `errors` array, and the error middleware includes it in the response.
-- **Auth middleware:** `authenticate` reads the token (with or without `Bearer`), verifies it and attaches `{ id, role }` to `req.user`. `authorize(...roles)` returns `403` for the wrong role. Extended Express's `Request` type in `types/express.d.ts` so `req.user` compiles under strict mode.
-- **Create Event**, **Get All Events** (with `ILIKE` search, newest first) and **Get Single Event** (with the organizer's `id`, `name` and `email`).
-- Added `utils/parseId.ts` so an invalid `:id` such as `abc` returns `400` instead of a database error.
-- Fixed `.gitignore` (it had trailing commas, so `node_modules` was being committed) and removed `node_modules` from the repository.
-
-**What I learned**
-
-- Why a project is split into route, controller and service: each file has one job, so the code is easier to read and debug.
-- How SQL injection happens when user input is joined into SQL text, and how parameterized queries (`$1, $2`) send the SQL and the values separately.
-- Hashing is one-way; bcrypt adds a random salt, so the same password gives a different hash each time.
-- `.gitignore` only affects untracked files. A file that is already tracked must be removed with `git rm --cached`.
-- How to read a server error: the `error:` line says what went wrong, and the first `at` line with my own file name says where.
-
-### Day 3: Update, Delete, Bookings and Deployment (Dec 02, 2026)
-
-**What I built**
-
-- **Update Event:** only the fields in the body are updated. The `SET` part of the `UPDATE` is built dynamically from a whitelist of allowed columns, with every value still parameterized. When `total_seats` changes, `available_seats` is recalculated from the confirmed tickets sold, and the update is rejected if it would go below zero.
-- **Delete Event:** blocked with `400` while the event has confirmed bookings.
-- **Book Tickets** and **Cancel Booking** run inside database transactions (`BEGIN` / `COMMIT` / `ROLLBACK`) on a single client from the pool, with `SELECT ... FOR UPDATE` row locks. The seat change and the booking change either both happen or neither does, and two requests cannot book the same last seat.
-- **Get My Bookings** uses a `JOIN` between `bookings` and `events` and reshapes each row into a nested `event` object.
-- The error middleware now returns `400` for a malformed JSON body instead of `500`.
-- Ran `npm run build` before deploying and fixed a strict type error (`req.params.id` is `string | string[]` in Express 5's types). Deployed to Render with NeonDB and tested the full flow on the live URL.
-
-**What I learned**
-
-- What a transaction is and why booking needs one: without it, a failure between the two queries could lose seats.
-- Why `total_price` is calculated in SQL with `NUMERIC` instead of in JavaScript, where decimals like `0.1 * 3` are not exact.
-- `tsx` runs code without type checking, but `tsc` checks everything, so running the build locally catches errors before deployment.
-- Small mistakes that do not show a red line in the editor: using `!==` instead of `===`, and writing `${...}` inside double quotes instead of backticks.
-- Endpoints with an `:id` must check that the resource exists (`404`) before checking ownership (`403`).
+- **Day 1 (Nov 29):** Project setup (TypeScript strict, Express 5), environment config, PostgreSQL pool on NeonDB, database schema with constraints, `AppError` and centralized error middleware.
+- **Day 2 (Nov 30 – Dec 01):** Signup and login (bcrypt, JWT), auth and role middleware, `req.user` type, create / list / search / single event.
+- **Day 3 (Dec 02):** Update and delete event, booking endpoints with transactions and row locks, malformed JSON handling, deployment on Render, documentation and testing.
 
 ---
 
 ## 🎥 Technical Interview Video
 
-_VIDEO_LINK_HERE_
+https://drive.google.com/file/d/1NwOp_pcW2_zC8qA1lSg8PpsLUxRS2jBS/view?usp=drive_link
