@@ -112,7 +112,7 @@ export async function cancelBooking(bookingId: number, userId: number){
         )
 
         if (new Date(eventResult.rows[0].date) <= new Date()) {
-            throw new AppError(400, "Cannot cancel a booking for an event has started");
+            throw new AppError(400, "Cannot cancel a booking for an event that has started");
         }
 
         const updateResult = await client.query(

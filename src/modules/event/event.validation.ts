@@ -37,7 +37,7 @@ export function validateCreateEvent(body: any): CreateEventInput {
     }
 
     if (errors.length > 0) {
-        throw new AppError(400, "validation Error", errors);
+        throw new AppError(400, "Validation Error", errors);
     }
 
     return {
