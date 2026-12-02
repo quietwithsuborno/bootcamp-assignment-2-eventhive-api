@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import {createEvent, getAllEvents, getEventId, updateEvent} from "./event.service";
+import {createEvent, getAllEvents, getEventId, updateEvent, deleteEvent} from "./event.service";
 import {parseId} from "../../utils/parseId";
 import {validateCreateEvent, validateUpdateEvent} from "./event.validation";
 
@@ -49,5 +49,17 @@ export async function updateEventHandler(req: Request, res: Response) {
         success: true,
         message: "Event updated successfully",
         data: event,
+    });
+}
+
+export async function deleteEventHandler(req: Request, res: Response) {
+    const id = parseId(req.params.id);
+
+    await deleteEvent(id, req.user!.id);
+
+    res.status(200).json({
+        success: true,
+        message: "Event deleted successfully",
+        data: null,
     });
 }

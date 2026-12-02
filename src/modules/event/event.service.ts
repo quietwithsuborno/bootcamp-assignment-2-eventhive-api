@@ -111,3 +111,33 @@ export async function updateEvent(id: number, userId: number, input: Partial<Cre
 
     return result.rows[0];
 }
+
+export async function deleteEvent(id: number, userId: number){
+    const existing = await pool.query(
+        "select id, organizer_id from events where id = $1",
+        [id]
+    )
+
+    const event = existing.rows[0];
+    if(!event){
+        throw new AppError(404, "Event not found");
+    }
+
+    if(event.organizer_id !== userId){
+        throw new AppError(403, "You can only delete your own events");
+    }
+
+    const confirmed = await pool.query(
+        "select 1 from bookings where event_id = $1 and status = 'confirmed'",
+        [id]
+    )
+
+    if (confirmed.rows.length > 0){
+        throw new AppError(400, "Cannot delete an event that has confirmed bookings");
+    }
+
+    await pool.query(
+        "delete from events where id = $1",
+        [id]
+    );
+}

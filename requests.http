@@ -203,3 +203,49 @@ Content-Type: application/json
 {
   "title": "No token"
 }
+
+
+
+
+
+
+
+
+
+
+
+###
+# @name tempEvent
+POST http://localhost:5000/api/v1/events
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "title": "Temp event to delete",
+  "description": "Will be deleted",
+  "category": "test",
+  "date": "2026-12-20T10:00:00.000Z",
+  "location": "Online",
+  "total_seats": 5,
+  "price": 0
+}
+
+###
+DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+
+###
+DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+
+
+
+###
+DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+
+
+###
+DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
