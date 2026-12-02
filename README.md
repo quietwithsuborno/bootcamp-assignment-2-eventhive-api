@@ -8,7 +8,6 @@ Built with **Node.js, TypeScript, Express 5 and PostgreSQL** (raw SQL with the n
 | :--- | :--- |
 | 🌐 **Live API** | https://eventhive-api-hxkq.onrender.com |
 | 🎥 **Interview Video** | https://drive.google.com/file/d/1NwOp_pcW2_zC8qA1lSg8PpsLUxRS2jBS/view?usp=drive_link |
-| 📦 **Repository** | https://github.com/quietwithsuborno/bootcamp-assignment-2-eventhive-api |
 
 > The live API runs on Render's free plan. If it has been idle, the first request can take 30–50 seconds while the server wakes up.
 
