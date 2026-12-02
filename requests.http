@@ -249,3 +249,110 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 ###
 DELETE http://localhost:5000/api/v1/events/{{tempEvent.response.body.data.id}}
 Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+
+
+
+
+
+
+
+
+
+###
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "event_id": 1,
+  "tickets_booked": 2
+}
+
+###
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "event_id": 1,
+  "tickets_booked": 1
+}
+
+###
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "event_id": 9999,
+  "tickets_booked": 1
+}
+
+### 
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "event_id": 1,
+  "tickets_booked": 1000
+}
+
+### 
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "event_id": 1,
+  "tickets_booked": 0
+}
+
+### 
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+
+{
+  "event_id": 1,
+  "tickets_booked": 1
+}
+
+###
+# @name pastEvent
+POST http://localhost:5000/api/v1/events
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "title": "Past event",
+  "description": "Already happened",
+  "category": "test",
+  "date": "2025-01-01T10:00:00.000Z",
+  "location": "Online",
+  "total_seats": 10,
+  "price": 100
+}
+
+### 
+POST http://localhost:5000/api/v1/bookings
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "event_id": {{pastEvent.response.body.data.id}},
+  "tickets_booked": 1
+}
+
+###
+DELETE http://localhost:5000/api/v1/events/1
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+###
+PATCH http://localhost:5000/api/v1/events/1
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "total_seats": 1
+}
