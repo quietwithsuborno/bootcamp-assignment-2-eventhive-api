@@ -17,6 +17,14 @@ export function errorHandler(
         return;
     }
 
+    if(err instanceof SyntaxError && "body" in err){
+        res.status(400).json({
+            success: false,
+            message: "Invalid JSON in request body",
+        });
+        return;
+    }
+
     console.error(err);
     res.status(500).json({
         success: false,

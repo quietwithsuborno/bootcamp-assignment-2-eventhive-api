@@ -411,3 +411,16 @@ PATCH http://localhost:5000/api/v1/bookings/2/cancel
 
 ### 
 GET http://localhost:5000/api/v1/events/1
+
+
+
+
+
+
+
+
+###
+POST http://localhost:5000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": }
