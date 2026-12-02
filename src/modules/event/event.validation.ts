@@ -18,7 +18,7 @@ export function validateCreateEvent(body: any): CreateEventInput {
     const data = body ?? {}
     const errors: FieldError[] = [];
 
-    for (const field of ["title", "description", "category", "category", "location"]) {
+    for (const field of ["title", "description", "category", "location"]) {
         if (!isNonEmptyString(data[field])) {
             errors.push({ field, message: `${field} is required` });
         }
