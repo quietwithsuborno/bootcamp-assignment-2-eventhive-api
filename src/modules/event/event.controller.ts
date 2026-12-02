@@ -1,7 +1,7 @@
 import {Request, Response} from "express";
-import {createEvent, getAllEvents, getEventId} from "./event.service";
+import {createEvent, getAllEvents, getEventId, updateEvent} from "./event.service";
 import {parseId} from "../../utils/parseId";
-import {validateCreateEvent} from "./event.validation";
+import {validateCreateEvent, validateUpdateEvent} from "./event.validation";
 
 export async function createEventHandler(req: Request, res: Response) {
     const input = validateCreateEvent(req.body);
@@ -35,6 +35,19 @@ export async function getEventByIdHandler(req: Request, res: Response) {
     res.status(200).json({
         success: true,
         message: "Event retrieved successfully",
+        data: event,
+    });
+}
+
+export async function updateEventHandler(req: Request, res: Response) {
+    const id = parseId(req.params.id);
+    const input = validateUpdateEvent(req.body);
+
+    const event = await updateEvent(id, req.user!.id, input);
+
+    res.status(200).json({
+        success: true,
+        message: "Event updated successfully",
         data: event,
     });
 }

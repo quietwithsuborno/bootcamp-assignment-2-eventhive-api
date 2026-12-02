@@ -59,3 +59,55 @@ export async function getEventId(id: number){
 
     return {...event, organizer: orgnizerResult.rows[0]};
 }
+
+export async function updateEvent(id: number, userId: number, input: Partial<CreateEventInput>){
+    const existing = await pool.query(
+        `select ${eventColumns} from events where id = $1`,
+        [id]
+    );
+
+    const event = existing.rows[0];
+    if(!event){
+        throw new AppError(404, "Event not found");
+    }
+
+    if(event.organizer_id !== userId){
+        throw new AppError(403, "You can only update your own events");
+    }
+
+    const setParts: string[] = [];
+    const values: unknown[] = [];
+
+    for (const [column, value] of Object.entries(input)) {
+        values.push(value);
+        setParts.push(`${column} = $${values.length}`);
+    }
+
+    if(input.total_seats !== undefined){
+        const soldResult = await pool.query(
+            `select coalesce(sum(tickets_booked), 0) as sold from bookings where event_id = $1 and status = 'confirmed'`,
+            [id]
+        );
+        const sold = Number(soldResult.rows[0].sold);
+
+        const newAvailable = input.total_seats - sold;
+        if(newAvailable < 0){
+            throw new AppError(400, "total_seats cannot be lower than tickets already sold");
+        }
+
+        values.push(newAvailable);
+
+        setParts.push(`available_seats = $${values.length}`);
+    }
+
+    setParts.push(`updated_at = NOW()`);
+
+    values.push(id);
+
+    const result = await pool.query(
+        `update events set ${setParts.join(", ")} where id = $${values.length} returning ${eventColumns}`,
+        values
+    );
+
+    return result.rows[0];
+}

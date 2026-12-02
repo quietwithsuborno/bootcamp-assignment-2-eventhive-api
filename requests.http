@@ -146,3 +146,60 @@ GET http://localhost:5000/api/v1/events/abc
 
 ###
 GET http://localhost:5000/api/v1/events/9999
+
+
+
+
+
+
+###
+PATCH http://localhost:5000/api/v1/events/1
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "title": "TypeScript Masterclass",
+  "total_seats": 60
+}
+
+###
+PATCH http://localhost:5000/api/v1/events/1
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{}
+
+###
+PATCH http://localhost:5000/api/v1/events/1
+Content-Type: application/json
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+{
+  "price": -5
+}
+
+###
+PATCH http://localhost:5000/api/v1/events/1
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "title": "Hacked"
+}
+
+###
+PATCH http://localhost:5000/api/v1/events/9999
+Content-Type: application/json
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+{
+  "title": "Nothing"
+}
+
+###
+PATCH http://localhost:5000/api/v1/events/1
+Content-Type: application/json
+
+{
+  "title": "No token"
+}
