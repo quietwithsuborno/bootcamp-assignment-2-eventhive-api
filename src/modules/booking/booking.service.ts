@@ -56,3 +56,28 @@ export async function createBooking(userId: number, eventId: number, ticketsBook
         client.release();
     }
 }
+
+export async function getMyBookings(userId: number){
+    const result = await pool.query(
+        `select b.id, b.tickets_booked, b.total_price, b.status, b.created_at, e.id as event_id, e.title, e.date, e.location
+        from bookings b
+        join events e on b.event_id = e.id
+        where b.attendee_id = $1
+        order by b.created_at desc, b.id desc`,
+        [userId]
+    )
+
+    return result.rows.map(row => ({
+        id: row.id,
+        event: {
+            id: row.event_id,
+            title: row.title,
+            date: row.date,
+            location: row.location
+        },
+        tickets_booked: row.tickets_booked,
+        total_price: row.total_price,
+        status: row.status,
+        created_at: row.created_at
+    }))
+}

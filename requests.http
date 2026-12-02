@@ -356,3 +356,21 @@ Authorization: Bearer {{sarahLogin.response.body.data.token}}
 {
   "total_seats": 1
 }
+
+
+
+
+
+
+
+
+###
+GET http://localhost:5000/api/v1/bookings
+Authorization: Bearer {{johnLogin.response.body.data.token}}
+
+###
+GET http://localhost:5000/api/v1/bookings
+Authorization: Bearer {{sarahLogin.response.body.data.token}}
+
+###
+GET http://localhost:5000/api/v1/bookings

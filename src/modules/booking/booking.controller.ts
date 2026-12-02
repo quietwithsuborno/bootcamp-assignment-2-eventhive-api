@@ -1,5 +1,5 @@
 import {Request, Response} from 'express';
-import {createBooking} from './booking.service';
+import {createBooking, getMyBookings} from './booking.service';
 import {validateCreateBooking} from './booking.validation';
 
 
@@ -12,5 +12,15 @@ export async function createBookingHandler(req: Request, res: Response){
         success: true,
         message: "Tickets booked successfully",
         data: booking
+    });
+}
+
+export async function getMyBookingsHandler(req: Request, res: Response){
+    const bookings = await getMyBookings(req.user!.id);
+
+    res.status(200).json({
+        success: true,
+        message: "Bookings retrieved successfully",
+        data: bookings
     });
 }
